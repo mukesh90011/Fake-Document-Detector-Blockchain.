@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>University Dashboard</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; background-color: #e9ecef; }
+        .box { background: white; padding: 40px; width: 500px; margin: auto; border-radius: 10px; border-top: 5px solid #28a745; }
+        h1 { color: #28a745; }
+        button { background-color: #28a745; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 5px; }
+        .logout { float: right; color: red; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div style="width: 500px; margin: auto;">
+        <a href="/logout" class="logout">Logout ❌</a>
+    </div>
+    <br>
+    <div class="box">
+        <h1>📤 Register New Document</h1>
+        <p>Upload a student's degree to add it to the Blockchain.</p>
+        
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" required style="margin-bottom: 20px;">
+            <br>
+            <button type="submit">Upload to Blockchain</button>
+        </form>
+
+        {% if message %}
+            <p style="color: blue; font-weight: bold; margin-top: 20px;">{{ message }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>
